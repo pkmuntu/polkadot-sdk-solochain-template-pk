@@ -1,0 +1,22 @@
+name: Build Runtime (srtool)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  srtool:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build runtime with srtool
+        uses: paritytech/srtool-actions@v0.9.0
+        with:
+          chain: plokadot_pk
+          runtime_dir: runtime
+          runtime_package: solochain-template-runtime
